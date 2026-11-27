@@ -62,10 +62,10 @@ export const Navbar = () => {
   }, [isCashier, activeTab, setActiveTab]);
 
   return (
-    <nav className="bg-[#0F1422] border-b border-slate-800/80 px-4 sm:px-6 flex items-center justify-between overflow-x-auto scrollbar-none py-1.5">
+    <nav className="bg-[#0A0D14]/95 backdrop-blur-xl border-b border-slate-800/60 px-4 sm:px-6 flex items-center justify-between overflow-x-auto scrollbar-none py-2">
       
-      {/* Nav Tabs List - Only Permitted Tabs Rendered */}
-      <div className="flex items-center gap-1.5 min-w-max">
+      {/* Nav Tabs List - Mobbin-Style Rounded Pill Navigation */}
+      <div className="flex items-center gap-2 min-w-max">
         {visibleTabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -74,21 +74,25 @@ export const Navbar = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold tracking-tight transition flex items-center gap-2 relative ${
+              className={`px-4 py-2 rounded-full text-xs font-bold tracking-tight transition-all duration-150 ease-out flex items-center gap-2 relative cursor-pointer ${
                 isActive
-                  ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+                  ? 'bg-white text-slate-950 shadow-lg shadow-white/10 ring-2 ring-white/20 font-black scale-[1.02]'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800/70 hover:border-slate-700/80 border border-transparent'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-slate-950' : 'text-slate-400'}`} />
               <span>{tab.label}</span>
               {tab.shortcut && (
-                <span className={`text-[10px] font-mono ${isActive ? 'opacity-90' : 'text-slate-500'}`}>
-                  ({tab.shortcut})
+                <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-md ${
+                  isActive ? 'bg-slate-200 text-slate-800 font-bold' : 'bg-slate-800/80 text-slate-500'
+                }`}>
+                  {tab.shortcut}
                 </span>
               )}
               {tab.badge && (
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${tab.badgeColor}`}>
+                <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
+                  isActive ? 'bg-slate-900 text-white' : tab.badgeColor
+                }`}>
                   {tab.badge}
                 </span>
               )}
@@ -97,16 +101,15 @@ export const Navbar = () => {
         })}
       </div>
 
-      {/* Today Sales KPI Bar */}
-      <div className="hidden xl:flex items-center gap-4 text-xs font-mono text-slate-400 pl-4 border-l border-slate-800">
-        <div>
-          TODAY BILLS: <span className="text-white font-bold">{todayStats.billsCount}</span>
+      {/* Today Sales KPI Bar - Minimalist Mobbin Mono Stat */}
+      <div className="hidden xl:flex items-center gap-3 text-xs font-mono pl-4 border-l border-slate-800/80">
+        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300">
+          <span className="text-[10px] uppercase text-slate-500 font-bold">BILLS</span>
+          <span className="text-white font-black">{todayStats.billsCount}</span>
         </div>
-        <div>
-          TODAY SALES:{' '}
-          <span className="text-emerald-400 font-bold">
-            ₹{todayStats.salesTotal.toLocaleString('en-IN')}
-          </span>
+        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+          <span className="text-[10px] uppercase text-emerald-500/80 font-bold">TODAY SALES</span>
+          <span className="font-black">₹{todayStats.salesTotal.toLocaleString('en-IN')}</span>
         </div>
       </div>
 

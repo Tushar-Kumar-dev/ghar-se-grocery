@@ -389,16 +389,16 @@ export const CustomerPortal = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[#0B0E14] text-slate-100 antialiased selection:bg-emerald-500 selection:text-black">
       
-      {/* CONSUMER HEADER */}
-      <header className="h-16 bg-[#0E131F]/95 backdrop-blur-md border-b border-slate-800 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-40">
+      {/* CONSUMER HEADER - Mobbin-Style Frosted Glass Header */}
+      <header className="h-16 bg-[#0A0D14]/90 backdrop-blur-xl border-b border-slate-800/60 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-40">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-emerald-500 text-slate-950 font-black text-lg flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 font-black text-lg flex items-center justify-center shadow-lg shadow-emerald-500/20">
             GS
           </div>
           <div>
             <h1 className="font-extrabold text-sm sm:text-base text-white tracking-tight flex items-center gap-2">
               GharSe Grocery
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">
                 Consumer Portal
               </span>
             </h1>
@@ -408,13 +408,13 @@ export const CustomerPortal = () => {
           </div>
         </div>
 
-        {/* Right Tools */}
-        <div className="flex items-center gap-2.5">
+        {/* Right Tools - Mobbin Pill Controls */}
+        <div className="flex items-center gap-2">
           {/* Active Order Tracker Pill */}
           {activeOrder && (
             <button
               onClick={() => setIsTrackerOpen(true)}
-              className="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold flex items-center gap-1.5 animate-pulse btn-press"
+              className="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold flex items-center gap-1.5 animate-pulse btn-press"
             >
               <Clock className="w-3.5 h-3.5" />
               <span>Track Order (#{activeOrder.orderId})</span>
@@ -425,7 +425,7 @@ export const CustomerPortal = () => {
           {orderHistory.length > 0 && (
             <button
               onClick={() => setIsHistoryOpen(true)}
-              className="px-2.5 py-1.5 rounded-xl bg-[#141A28] border border-slate-800 text-slate-300 hover:text-white text-xs font-bold flex items-center gap-1.5 transition btn-press"
+              className="px-3 py-1.5 rounded-full bg-[#121622] hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs font-bold flex items-center gap-1.5 transition-all btn-press"
               title="View your past order receipts and history"
             >
               <History className="w-3.5 h-3.5 text-cyan-400" />
@@ -436,30 +436,30 @@ export const CustomerPortal = () => {
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-xl bg-[#141A28] border border-slate-800 text-slate-400 hover:text-white transition"
+            className="p-2 rounded-full bg-[#121622] hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white transition-all"
+            title="Toggle Theme"
           >
             {theme === 'dark' ? <Moon className="w-4 h-4 text-amber-400" /> : <Sun className="w-4 h-4 text-amber-500" />}
           </button>
 
-          {/* CUST-10: Customer Profile Button (Does NOT open Staff login) */}
-          <div className="flex items-center gap-2 pl-2 border-l border-slate-800">
+          {/* CUST-10: Customer Profile Button */}
+          <div className="flex items-center gap-2 pl-2 border-l border-slate-800/80">
             <button
               onClick={() => setIsProfileOpen(true)}
-              className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-slate-800/60 transition text-left"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#121622] border border-slate-800/80 hover:border-slate-700 transition-all text-left"
               title="View customer profile & Khata details"
             >
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 flex items-center justify-center font-bold text-xs">
+              <div className="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 flex items-center justify-center font-bold text-[11px]">
                 {(customerName || currentUser?.name || 'Customer').slice(0, 2).toUpperCase()}
               </div>
               <div className="hidden sm:block text-left">
                 <div className="text-xs font-bold text-white">{customerName || currentUser?.name || 'Customer'}</div>
-                <div className="text-[9px] font-mono text-emerald-400 font-semibold">{currentUser?.phone || 'Active Shopper'}</div>
               </div>
             </button>
 
             <button
               onClick={logout}
-              className="px-2.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-bold flex items-center gap-1.5 transition btn-press"
+              className="px-3 py-1.5 rounded-full bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-bold flex items-center gap-1.5 transition-all btn-press"
               title="Sign Out"
             >
               <LogOut className="w-3.5 h-3.5" />
@@ -568,9 +568,9 @@ export const CustomerPortal = () => {
             </button>
           </div>
 
-          {/* Kirana Stores Grid (Strictly Registered Stores <= 10 KM) */}
+          {/* Kirana Stores Grid (Strictly Registered Stores <= 10 KM) - Mobbin Hover Card Grid */}
           {storesList.length === 0 ? (
-            <div className="p-8 rounded-2xl bg-[#131720] border border-slate-800 text-center space-y-2">
+            <div className="p-8 rounded-3xl bg-[#131720] border border-slate-800 text-center space-y-2">
               <MapPin className="w-8 h-8 text-slate-500 mx-auto" />
               <h4 className="font-bold text-sm text-white">Aapki location se 10 km ke daayre me koi registered dukan nahi mili</h4>
               <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -578,7 +578,7 @@ export const CustomerPortal = () => {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {storesList.map((store) => {
                 const isSelected = selectedStore && selectedStore.id === store.id;
                 const isDelivOn = store.deliveryAvailable;
@@ -590,21 +590,21 @@ export const CustomerPortal = () => {
                       setSelectedStore(store);
                       showToast(`Selected: ${store.name} (${store.distanceText} away)`, 'success');
                     }}
-                    className={`p-4 rounded-2xl border cursor-pointer transition-all relative flex flex-col justify-between btn-press ${
+                    className={`p-5 rounded-3xl border cursor-pointer transition-all duration-200 relative flex flex-col justify-between btn-press hover:-translate-y-1 ${
                       isSelected
-                        ? 'bg-[#131720] border-2 border-emerald-500 shadow-xl shadow-emerald-500/10'
-                        : 'bg-[#131720] border-slate-800 hover:border-slate-700'
+                        ? 'bg-[#10141F] border-2 border-emerald-500 shadow-xl shadow-emerald-500/15'
+                        : 'bg-[#10141F] border-slate-800/80 hover:border-slate-700 hover:shadow-lg'
                     }`}
                   >
                     <div>
                       {/* Top Distance & Selection Badge */}
-                      <div className="flex items-center justify-between gap-1 mb-1.5">
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
+                      <div className="flex items-center justify-between gap-1 mb-2">
+                        <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
                           📍 {store.distanceText} away
                         </span>
 
                         {isSelected && (
-                          <span className="text-[10px] font-mono font-bold text-slate-950 bg-emerald-400 px-2 py-0.5 rounded-full">
+                          <span className="text-[10px] font-mono font-bold text-slate-950 bg-white px-2.5 py-0.5 rounded-full shadow-sm">
                             Selected ✓
                           </span>
                         )}
@@ -618,7 +618,7 @@ export const CustomerPortal = () => {
                     </div>
 
                     {/* Delivery SLA & Policy Info */}
-                    <div className="mt-3 pt-2.5 border-t border-slate-800/80 space-y-1.5 text-[11px] font-mono">
+                    <div className="mt-4 pt-3 border-t border-slate-800/70 space-y-1.5 text-[11px] font-mono">
                       <div className="flex items-center justify-between">
                         <span className={isDelivOn ? 'text-emerald-400 font-semibold' : 'text-amber-400 font-semibold'}>
                           {isDelivOn ? `🚚 Delivery (~${store.sla || store.avgSlaMins || 30}m)` : '🚚 Delivery: OFF'}
@@ -650,7 +650,7 @@ export const CustomerPortal = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             
-            {/* Mode A: Home Delivery */}
+            {/* Mode A: Home Delivery - Mobbin Pill Card */}
             <div
               onClick={() => {
                 if (selectedStore && !selectedStore.deliveryAvailable) {
@@ -659,22 +659,22 @@ export const CustomerPortal = () => {
                 }
                 setFulfillmentMode('delivery');
               }}
-              className={`p-4 rounded-2xl border transition-all btn-press ${
+              className={`p-5 rounded-3xl border transition-all duration-200 btn-press hover:-translate-y-0.5 ${
                 selectedStore && !selectedStore.deliveryAvailable
-                  ? 'opacity-50 cursor-not-allowed bg-[#131720] border-slate-800'
+                  ? 'opacity-50 cursor-not-allowed bg-[#10141F] border-slate-800'
                   : fulfillmentMode === 'delivery'
-                  ? 'bg-emerald-500/15 border-2 border-emerald-500 shadow-lg shadow-emerald-500/10 cursor-pointer'
-                  : 'bg-[#131720] border-slate-800 hover:border-slate-700 cursor-pointer'
+                  ? 'bg-[#10141F] border-2 border-emerald-500 shadow-xl shadow-emerald-500/15 cursor-pointer'
+                  : 'bg-[#10141F] border-slate-800/80 hover:border-slate-700 cursor-pointer'
               }`}
             >
               <div className="flex justify-between items-start">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                     <Bike className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="font-extrabold text-sm text-white">Doorstep Home Delivery</h4>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-400 mt-0.5">
                       Delivered in ~{selectedStore?.sla || 35} mins • Delivery Fee: ₹{selectedStore?.fee || 30}
                     </p>
                   </div>
@@ -685,30 +685,30 @@ export const CustomerPortal = () => {
               </div>
 
               {selectedStore && !selectedStore.deliveryAvailable && (
-                <div className="mt-2.5 p-2 rounded-lg bg-amber-500/15 border border-amber-500/30 text-[11px] text-amber-300 font-semibold flex items-center gap-1.5">
+                <div className="mt-3 p-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-[11px] text-amber-300 font-semibold flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>Store has temporarily paused Home Delivery. In-store pickup available.</span>
                 </div>
               )}
             </div>
 
-            {/* Mode B: Counter Pickup */}
+            {/* Mode B: Counter Pickup - Mobbin Pill Card */}
             <div
               onClick={() => setFulfillmentMode('pickup')}
-              className={`p-4 rounded-2xl border cursor-pointer transition-all btn-press ${
+              className={`p-5 rounded-3xl border cursor-pointer transition-all duration-200 btn-press hover:-translate-y-0.5 ${
                 fulfillmentMode === 'pickup'
-                  ? 'bg-cyan-500/15 border-2 border-cyan-500 shadow-lg shadow-cyan-500/10'
-                  : 'bg-[#131720] border-slate-800 hover:border-slate-700'
+                  ? 'bg-[#10141F] border-2 border-cyan-500 shadow-xl shadow-cyan-500/15'
+                  : 'bg-[#10141F] border-slate-800/80 hover:border-slate-700'
               }`}
             >
               <div className="flex justify-between items-start">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-2xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
                     <ShoppingBag className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="font-extrabold text-sm text-white">In-Store Counter Pickup</h4>
-                    <p className="text-xs text-slate-400">Items packed in bag. Skip billing queue & collect</p>
+                    <p className="text-xs text-slate-400 mt-0.5">Items packed in bag. Skip billing queue & collect</p>
                   </div>
                 </div>
                 <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${fulfillmentMode === 'pickup' ? 'bg-cyan-500 border-cyan-500' : 'border-slate-600'}`}>
@@ -721,7 +721,7 @@ export const CustomerPortal = () => {
         </section>
 
         {/* STEP 3: PROVIDE GROCERY LIST (PHOTO PARCHI VS MANUAL) */}
-        <section className="space-y-3">
+        <section id="parchi-form-section" className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center">
@@ -730,28 +730,28 @@ export const CustomerPortal = () => {
               <h3 className="font-extrabold text-sm sm:text-base text-white">Provide Your Grocery List</h3>
             </div>
 
-            {/* Switch Tabs */}
-            <div className="flex rounded-xl bg-[#131720] p-1 border border-slate-800 text-xs">
+            {/* Switch Tabs - Mobbin Rounded Pill Tabs */}
+            <div className="flex rounded-full bg-[#121622] p-1 border border-slate-800 text-xs">
               <button
                 type="button"
                 onClick={() => setListMethod('photo')}
-                className={`px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 ${
-                  listMethod === 'photo' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                className={`px-3.5 py-1.5 rounded-full font-bold transition flex items-center gap-1.5 ${
+                  listMethod === 'photo' ? 'bg-white text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 <Camera className="w-3.5 h-3.5" />
-                <span>Upload Parchi Photo</span>
+                <span>Upload Parchi</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setListMethod('manual')}
-                className={`px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 ${
-                  listMethod === 'manual' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                className={`px-3.5 py-1.5 rounded-full font-bold transition flex items-center gap-1.5 ${
+                  listMethod === 'manual' ? 'bg-white text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Type Items List</span>
+                <span>Type Items</span>
               </button>
             </div>
           </div>
@@ -1344,7 +1344,7 @@ export const CustomerPortal = () => {
             <div className="pt-2 border-t border-slate-800 flex gap-2">
               <button
                 onClick={logout}
-                className="w-full py-2.5 rounded-xl bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 border border-rose-500/30 font-bold text-xs flex items-center justify-center gap-1.5 transition btn-press"
+                className="w-full py-2.5 rounded-full bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 border border-rose-500/30 font-bold text-xs flex items-center justify-center gap-1.5 transition-all btn-press"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Logout from GharSe</span>
@@ -1353,6 +1353,43 @@ export const CustomerPortal = () => {
           </div>
         </div>
       )}
+
+      {/* Mobbin-Style Floating Store & Telemetry Bottom Pill Bar */}
+      <aside aria-label="Selected store and order telemetry" className="fixed bottom-5 inset-x-0 mx-auto w-fit z-30 max-w-[92vw] px-4 sm:px-6 py-2.5 rounded-full bg-[#0A0D14]/95 border border-slate-700/80 shadow-2xl backdrop-blur-xl flex items-center gap-3 sm:gap-5 text-xs animate-fadeIn">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span className="text-white font-bold truncate max-w-[130px] sm:max-w-xs">{selectedStore?.name || 'Local Store'}</span>
+          <span className="text-[10px] font-mono text-emerald-400 font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+            {selectedStore?.distanceText || 'Near you'}
+          </span>
+        </div>
+        <div className="h-3 w-px bg-slate-800 hidden sm:block"></div>
+        <div className="hidden sm:flex items-center gap-2 text-slate-400 text-[11px] font-mono">
+          <span>{fulfillmentMode === 'delivery' ? '🛵 Doorstep Delivery' : '🛍️ Counter Pickup'}</span>
+          <span>•</span>
+          <span className="text-slate-300">~{selectedStore?.sla || 30} mins SLA</span>
+        </div>
+        {activeOrder ? (
+          <button
+            onClick={() => setIsTrackerOpen(true)}
+            className="px-3.5 py-1.5 rounded-full bg-emerald-500 text-slate-950 font-black text-xs btn-press shadow-md shadow-emerald-500/20 hover:bg-emerald-400 transition-all flex items-center gap-1"
+          >
+            <span>Track #{activeOrder.orderId}</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        ) : (
+          <button
+            onClick={() => {
+              const formEl = document.getElementById('parchi-form-section');
+              formEl?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="px-4 py-1.5 rounded-full bg-white text-slate-950 font-black text-xs hover:bg-slate-200 transition-all btn-press shadow-md flex items-center gap-1"
+          >
+            <span>Order Now</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        )}
+      </aside>
 
     </div>
   );
