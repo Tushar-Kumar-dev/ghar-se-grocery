@@ -3,6 +3,7 @@ import { StoreProvider, useStore } from './context/StoreContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Header } from './components/layout/Header';
 import { Navbar } from './components/layout/Navbar';
+import { DashboardView } from './components/dashboard/DashboardView';
 import { PosView } from './components/pos/PosView';
 import { OrdersView } from './components/orders/OrdersView';
 import { InventoryView } from './components/inventory/InventoryView';
@@ -48,6 +49,7 @@ const MainLayout = () => {
       <Navbar />
 
       <main className="flex-1 p-4 sm:p-6 max-w-7xl mx-auto w-full">
+        {activeTab === 'dashboard' && <DashboardView />}
         {activeTab === 'pos' && <PosView />}
         {activeTab === 'orders' && <OrdersView />}
         {activeTab === 'inventory' && <InventoryView />}

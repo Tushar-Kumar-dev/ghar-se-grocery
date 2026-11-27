@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useStore } from '../../context/StoreContext';
 import { useAuth } from '../../context/AuthContext';
-import { Receipt, Inbox, Package, BookOpen, Truck, Settings } from 'lucide-react';
+import { LayoutDashboard, Receipt, Inbox, Package, BookOpen, Truck, Settings } from 'lucide-react';
 
 export const Navbar = () => {
   const { activeTab, setActiveTab, inwardOrders, products, khataCustomers, todayStats } = useStore();
@@ -16,6 +16,8 @@ export const Navbar = () => {
   const totalKhataDue = khataCustomers.reduce((sum, c) => sum + c.due, 0);
 
   const allTabs = [
+    // Executive Dashboard (Manager Only)
+    { id: 'dashboard', label: 'Dashboard', shortcut: 'F1', icon: LayoutDashboard, managerOnly: true },
     { id: 'pos', label: 'POS Billing Counter', shortcut: 'F2', icon: Receipt, managerOnly: false },
     {
       id: 'orders',
@@ -52,9 +54,9 @@ export const Navbar = () => {
   // Cashier ko unauthorized tabs MAAT DIKHAO (Strict hiding!)
   const visibleTabs = allTabs.filter((tab) => !tab.managerOnly || isManager);
 
-  // If activeTab is po or settings, but user is cashier, redirect to pos immediately
+  // If activeTab is unauthorized for cashier, redirect to pos immediately
   useEffect(() => {
-    if (isCashier && (activeTab === 'po' || activeTab === 'settings')) {
+    if (isCashier && (activeTab === 'po' || activeTab === 'settings' || activeTab === 'dashboard')) {
       setActiveTab('pos');
     }
   }, [isCashier, activeTab, setActiveTab]);

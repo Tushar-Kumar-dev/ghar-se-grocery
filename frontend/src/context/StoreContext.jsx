@@ -394,10 +394,13 @@ export const StoreProvider = ({ children }) => {
     };
   }, []);
 
-  // Keyboard Shortcuts (F2, F4, F8, F9, F10)
+  // Keyboard Shortcuts (F1, F2, F4, F8, F9, F10)
   useEffect(() => {
     const handleKeydown = (e) => {
-      if (e.key === 'F2') {
+      if (e.key === 'F1') {
+        e.preventDefault();
+        setActiveTab('dashboard');
+      } else if (e.key === 'F2') {
         e.preventDefault();
         setActiveTab('pos');
       } else if (e.key === 'F4') {
