@@ -93,9 +93,9 @@ export const CustomerPortal = () => {
   // Sirf wahi stores dikhenge jo user ki location se 10 km ke daayre me hain
   const storesList = allCalculatedStores.filter((store) => store.isWithin10Km);
 
-  // Selected Store ID (Defaults to nearest store within 10 km)
+  // Selected Store ID (Defaults to nearest store within 10 km, or nearest store overall)
   const [selectedStoreId, setSelectedStoreId] = useState(1);
-  const selectedStore = storesList.find((s) => s.id === selectedStoreId) || storesList[0] || null;
+  const selectedStore = storesList.find((s) => s.id === selectedStoreId) || storesList[0] || (allCalculatedStores.length > 0 ? allCalculatedStores[0] : null);
 
   // Backwards compatibility for setSelectedStore
   const setSelectedStore = (store) => {
@@ -185,12 +185,13 @@ export const CustomerPortal = () => {
 
   // CUST-07: Auto-switch to pickup if selected store does not support delivery
   useEffect(() => {
-    const currentStoreConfig = storesList.find((s) => s.id === selectedStore.id);
+    if (!selectedStore) return;
+    const currentStoreConfig = allCalculatedStores.find((s) => s.id === selectedStore.id);
     if (currentStoreConfig && !currentStoreConfig.deliveryAvailable && fulfillmentMode === 'delivery') {
       setFulfillmentMode('pickup');
       showToast(`${currentStoreConfig.name} currently offers In-Store Counter Pickup only`, 'info');
     }
-  }, [isDeliveryActive, selectedStore.id, fulfillmentMode]);
+  }, [isDeliveryActive, selectedStore?.id, fulfillmentMode]);
 
   // Listen to order status updates from Store Admin in real time!
   useEffect(() => {
@@ -403,7 +404,7 @@ export const CustomerPortal = () => {
               </span>
             </h1>
             <p className="text-xs text-slate-400">
-              Delivering in <span className="text-slate-200 font-semibold">{selectedStore.area}</span>
+              Delivering in <span className="text-slate-200 font-semibold">{selectedStore?.area || selectedStore?.name || 'Delhi-NCR'}</span>
             </p>
           </div>
         </div>
@@ -570,12 +571,28 @@ export const CustomerPortal = () => {
 
           {/* Kirana Stores Grid (Strictly Registered Stores <= 10 KM) - Mobbin Hover Card Grid */}
           {storesList.length === 0 ? (
-            <div className="p-8 rounded-3xl bg-[#131720] border border-slate-800 text-center space-y-2">
-              <MapPin className="w-8 h-8 text-slate-500 mx-auto" />
-              <h4 className="font-bold text-sm text-white">Aapki location se 10 km ke daayre me koi registered dukan nahi mili</h4>
-              <p className="text-xs text-slate-400 max-w-md mx-auto">
-                Kripya "Auto-Detect My Location" par click karein taaki aapki sahi location ke aadhar par dukan mil sake.
+            <div className="p-8 rounded-3xl bg-[#0E131F]/90 backdrop-blur-xl border border-slate-800/80 text-center space-y-3 shadow-xl">
+              <MapPin className="w-10 h-10 text-amber-400 mx-auto opacity-80" />
+              <h4 className="font-bold text-base text-white">No registered grocery stores within 10 km of your location</h4>
+              <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+                Your detected GPS coordinates ({userLocation.latitude.toFixed(4)}°N, {userLocation.longitude.toFixed(4)}°E) are outside the current pilot store network (Delhi-NCR).
               </p>
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUserLocation({
+                      name: 'Sector 12, Dwarka, New Delhi',
+                      latitude: 28.5921,
+                      longitude: 77.0460
+                    });
+                    showToast('📍 Switched to Dwarka, New Delhi store hub', 'info');
+                  }}
+                  className="px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-md shadow-emerald-500/20 transition-all btn-press"
+                >
+                  📍 Switch to Dwarka, Delhi (Demo Hub)
+                </button>
+              </div>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -1175,7 +1192,7 @@ export const CustomerPortal = () => {
 
             {/* Direct WhatsApp Chat with Store */}
             <a
-              href={`https://wa.me/91${(selectedStore.phone || '9811234567').replace(/\D/g, '')}?text=${encodeURIComponent(`Namaste! Main Apna Bazar customer bol raha/rahi hoon. Mera grocery order #${activeOrder.orderId} hai.`)}`}
+              href={`https://wa.me/91${(selectedStore?.phone || '9811234567').replace(/\D/g, '')}?text=${encodeURIComponent(`Namaste! Main Apna Bazar customer bol raha/rahi hoon. Mera grocery order #${activeOrder.orderId} hai.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-2 px-3 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center gap-2 transition btn-press"
@@ -1187,7 +1204,7 @@ export const CustomerPortal = () => {
             {/* CUST-09: Action Bar Without Native Alert */}
             <div className="flex gap-2 pt-1">
               <a
-                href={`tel:${selectedStore.phone || '+91 11-49827361'}`}
+                href={`tel:${selectedStore?.phone || '+91 11-49827361'}`}
                 className="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold border border-slate-700 flex items-center justify-center gap-1.5 btn-press"
               >
                 <Phone className="w-3.5 h-3.5 text-emerald-400" />
