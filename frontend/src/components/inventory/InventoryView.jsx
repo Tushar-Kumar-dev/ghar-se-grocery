@@ -114,12 +114,12 @@ export const InventoryView = () => {
               />
             </div>
 
-            {/* Refresh / Sync with Spring Boot Backend */}
+            {/* Refresh / Sync Catalog */}
             <button
               onClick={() => refreshProducts()}
               disabled={isLoadingProducts}
               className="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/80 flex items-center justify-center transition-all btn-press shrink-0"
-              title="Refresh products & stock directly from Spring Boot backend"
+              title="Refresh store catalog and live stock"
             >
               <RotateCcw className={`w-3.5 h-3.5 text-cyan-400 ${isLoadingProducts ? 'animate-spin' : ''}`} />
             </button>

@@ -549,11 +549,11 @@ export const CustomerPortal = () => {
               </div>
               <div>
                 <div className="text-xs font-bold text-white flex items-center gap-2">
-                  <span>Your Delivery Location:</span>
-                  <span className="text-emerald-400 font-mono text-[11px] font-semibold">{userLocation.name}</span>
+                  <span>Delivery Address:</span>
+                  <span className="text-emerald-400 font-semibold">{userLocation.name}</span>
                 </div>
-                <div className="text-[10px] text-slate-400 font-mono mt-0.5">
-                  GPS: {userLocation.latitude.toFixed(4)}°N, {userLocation.longitude.toFixed(4)}°E • Sirf aapke 10 km ke daayre ke registered stores dikhenge
+                <div className="text-[11px] text-slate-400 mt-0.5">
+                  Standard doorstep delivery within {settings?.delivery?.maxRadiusKm || 10} km of store location
                 </div>
               </div>
             </div>
@@ -573,24 +573,35 @@ export const CustomerPortal = () => {
           {storesList.length === 0 ? (
             <div className="p-8 rounded-3xl bg-[#0E131F]/90 backdrop-blur-xl border border-slate-800/80 text-center space-y-3 shadow-xl">
               <MapPin className="w-10 h-10 text-amber-400 mx-auto opacity-80" />
-              <h4 className="font-bold text-base text-white">No registered grocery stores within 10 km of your location</h4>
-              <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
-                Your detected GPS coordinates ({userLocation.latitude.toFixed(4)}°N, {userLocation.longitude.toFixed(4)}°E) are outside the current pilot store network (Delhi-NCR).
+              <h4 className="font-bold text-base text-white">Home Delivery Currently Not Available in Your Area</h4>
+              <p className="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
+                Your current location is outside the {settings?.delivery?.maxRadiusKm || 10} km home delivery zone for {selectedStore?.name || 'our store'}. You can still order for In-Store Counter Pickup, or select the store delivery zone.
               </p>
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => {
-                    setUserLocation({
-                      name: 'Sector 12, Dwarka, New Delhi',
-                      latitude: 28.5921,
-                      longitude: 77.0460
-                    });
-                    showToast('📍 Switched to Dwarka, New Delhi store hub', 'info');
+                    setFulfillmentMode('pickup');
+                    showToast('Switched to In-Store Counter Pickup. You can now place your order!', 'success');
                   }}
                   className="px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-md shadow-emerald-500/20 transition-all btn-press"
                 >
-                  📍 Switch to Dwarka, Delhi (Demo Hub)
+                  🛍️ Order for Counter Pickup (Collect at Store)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const storeArea = settings?.address || 'Plot 42, Sector 12 Main Market, Dwarka, New Delhi';
+                    setUserLocation({
+                      name: storeArea,
+                      latitude: settings?.latitude || 28.5921,
+                      longitude: settings?.longitude || 77.0460
+                    });
+                    showToast(`Delivery location set to store coverage area (${storeArea})`, 'info');
+                  }}
+                  className="px-5 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-all btn-press"
+                >
+                  📍 Deliver in Store Service Area
                 </button>
               </div>
             </div>
@@ -855,7 +866,7 @@ export const CustomerPortal = () => {
                   <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
                     <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>Live Store Catalog (Backend Synchronized)</span>
+                      <span>Live Store Catalog</span>
                     </span>
                     <span>{storeCatalog.length} items available</span>
                   </div>

@@ -347,7 +347,7 @@ export const AuthPage = () => {
           <div className="pt-6 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-mono">
             <span className="flex items-center gap-1.5 text-[11px]">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Spring Boot + Vite Connected
+              Enterprise Cloud Sync • 256-bit Encrypted
             </span>
             <span className="text-[11px] text-slate-500">DEL-8821</span>
           </div>
@@ -462,9 +462,6 @@ export const AuthPage = () => {
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="text-xs font-semibold text-slate-300">Password</label>
-                    <span className="text-[11px] text-slate-500 font-mono">
-                      (Demo: admin123 / cashier123 / customer123)
-                    </span>
                   </div>
                   <div className="relative">
                     <Lock className="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />

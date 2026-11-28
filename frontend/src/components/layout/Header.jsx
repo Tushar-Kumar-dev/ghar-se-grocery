@@ -56,7 +56,7 @@ export const Header = () => {
             </span>
             <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-800/60 text-slate-300 border border-slate-700/60">
               <span className={`w-1.5 h-1.5 rounded-full ${backendOnline ? 'bg-emerald-400 animate-ping' : 'bg-cyan-400'}`}></span>
-              {backendOnline ? 'SPRING BOOT ONLINE' : 'TERMINAL ACTIVE'}
+              {backendOnline ? 'CLOUD SYNC ONLINE' : 'TERMINAL READY'}
             </span>
           </div>
           <p className="text-xs text-slate-400 hidden sm:block mt-0.5">

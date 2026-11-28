@@ -157,7 +157,7 @@ export const ProductGrid = () => {
             <div className="text-white font-bold text-sm">No grocery products found</div>
             <p className="text-slate-400 text-xs max-w-sm mx-auto">
               {isLoadingProducts
-                ? 'Connecting to Spring Boot backend...'
+                ? 'Loading store catalog...'
                 : 'Try adjusting your search terms or category filter to discover catalog items.'}
             </p>
           </div>
