@@ -387,10 +387,10 @@ export const CustomerPortal = () => {
   const isOrderCancelled = activeOrder?.status === 'CANCELLED';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0E14] text-slate-100 antialiased selection:bg-emerald-500 selection:text-black">
+    <div className="min-h-screen flex flex-col bg-[#080B11] text-slate-100 antialiased selection:bg-emerald-500 selection:text-black">
       
       {/* CONSUMER HEADER - Mobbin-Style Frosted Glass Header */}
-      <header className="h-16 bg-[#0A0D14]/90 backdrop-blur-xl border-b border-slate-800/60 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-40">
+      <header className="h-16 bg-[#080B11]/90 backdrop-blur-xl border-b border-slate-800/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-40">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 font-black text-lg flex items-center justify-center shadow-lg shadow-emerald-500/20">
             GS
@@ -470,18 +470,18 @@ export const CustomerPortal = () => {
       </header>
 
       {/* CONSUMER MAIN CONTENT CONTAINER */}
-      <main className="flex-1 max-w-4xl mx-auto w-full p-4 sm:p-6 space-y-6">
+      <main className="flex-1 max-w-4xl mx-auto w-full p-4 sm:p-6 space-y-6 animate-fadeIn">
         
         {/* Banner */}
-        <div className="bg-gradient-to-r from-emerald-950/40 via-[#131720] to-[#131720] border border-emerald-500/20 p-5 rounded-3xl relative overflow-hidden">
-          <div className="max-w-xl space-y-1.5">
+        <div className="bg-gradient-to-r from-emerald-950/40 via-[#0E131F] to-[#0E131F] border border-emerald-500/20 p-6 rounded-3xl relative overflow-hidden shadow-2xl">
+          <div className="max-w-xl space-y-2">
             <span className="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-wider block">
               Ghar Baithe Grocery Mangwao
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
               Kagaz ki Parchi ki Photo Kheecho ya Saman Type Karo
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-400 leading-relaxed">
               Apni local dukan chuno, parchi upload karo, aur dukan se direct doorstep delivery ya counter pickup paao.
             </p>
           </div>
@@ -489,19 +489,19 @@ export const CustomerPortal = () => {
 
         {/* CUST-08: CUSTOMER KHATA STATUS CARD (IF REGISTERED REGULAR PATRON) */}
         {customerKhata && (
-          <div className="bg-[#131720] border border-amber-500/30 bg-amber-500/5 p-4 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-[#0E131F]/90 backdrop-blur-xl border border-amber-500/30 bg-amber-500/5 p-5 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
             <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 shadow-inner">
                 <CreditCard className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h4 className="font-extrabold text-sm text-white">Your Apna Bazar Khata Account (Udhar Ledger)</h4>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold">
                     Trusted Regular
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-400 mt-1">
                   Linked to: <span className="text-white font-semibold">{customerKhata.name}</span> ({customerKhata.phone})
                 </p>
               </div>
@@ -528,7 +528,7 @@ export const CustomerPortal = () => {
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-md shadow-emerald-500/20">
                 1
               </span>
               <h3 className="font-extrabold text-sm sm:text-base text-white">Select Nearby Grocery Store</h3>
@@ -541,9 +541,9 @@ export const CustomerPortal = () => {
           </div>
 
           {/* User Current Delivery Location Bar */}
-          <div className="p-3.5 rounded-2xl bg-[#131720] border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start sm:items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+          <div className="p-4 rounded-3xl bg-[#0E131F]/90 backdrop-blur-xl border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+            <div className="flex items-start sm:items-center gap-3">
+              <div className="w-9 h-9 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
                 <MapPin className="w-4 h-4" />
               </div>
               <div>
@@ -561,7 +561,7 @@ export const CustomerPortal = () => {
               type="button"
               onClick={handleDetectUserLocation}
               disabled={isDetectingUserGps}
-              className="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 btn-press transition self-start sm:self-auto"
+              className="px-4 py-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 btn-press transition-all self-start sm:self-auto shrink-0"
             >
               <Navigation className={`w-3.5 h-3.5 ${isDetectingUserGps ? 'animate-spin' : ''}`} />
               <span>{isDetectingUserGps ? 'Detecting GPS...' : '📍 Auto-Detect My Location'}</span>
@@ -807,25 +807,25 @@ export const CustomerPortal = () => {
 
           {/* TAB B: TYPE MANUAL ITEMS & LIVE STORE INVENTORY CATALOG */}
           {listMethod === 'manual' && (
-            <div className="bg-[#131720] p-5 rounded-2xl border border-slate-800 space-y-4">
+            <div className="bg-[#0E131F]/90 backdrop-blur-xl p-6 rounded-3xl border border-slate-800/80 space-y-4 shadow-xl">
               <form onSubmit={handleAddManualItem} className="flex gap-2">
                 <input
                   type="text"
                   value={newItemName}
                   onChange={(e) => setNewItemName(e.target.value)}
                   placeholder="Item name (e.g. Aashirvaad Atta, Fortune Oil)..."
-                  className="flex-1 px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                  className="flex-1 px-4 py-2.5 rounded-full bg-[#080B11] border border-slate-700/80 text-white text-xs focus:outline-none focus:border-emerald-500"
                 />
                 <input
                   type="text"
                   value={newItemQty}
                   onChange={(e) => setNewItemQty(e.target.value)}
                   placeholder="Qty (5kg, 1L)..."
-                  className="w-28 px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-28 px-4 py-2.5 rounded-full bg-[#080B11] border border-slate-700/80 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs flex items-center gap-1 btn-press"
+                  className="px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 btn-press shadow-md shadow-emerald-500/20 shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add</span>
@@ -834,7 +834,7 @@ export const CustomerPortal = () => {
 
               {/* Quick-Add Directly From Backend Grocery Catalog */}
               {storeCatalog.length > 0 && (
-                <div className="space-y-2 pt-1 border-t border-slate-800/80">
+                <div className="space-y-2 pt-2 border-t border-slate-800/80">
                   <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
                     <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
                       <Sparkles className="w-3.5 h-3.5" />
@@ -842,7 +842,7 @@ export const CustomerPortal = () => {
                     </span>
                     <span>{storeCatalog.length} items available</span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 max-h-[110px] overflow-y-auto pr-1">
+                  <div className="flex flex-wrap gap-2 max-h-[110px] overflow-y-auto pr-1">
                     {storeCatalog.slice(0, 15).map((prod) => {
                       const isAlreadyAdded = manualItems.some((i) => i.name === prod.name);
                       return (
@@ -862,10 +862,10 @@ export const CustomerPortal = () => {
                             ]);
                           }}
                           disabled={isAlreadyAdded}
-                          className={`text-xs px-2.5 py-1 rounded-lg border flex items-center gap-1.5 transition btn-press ${
+                          className={`text-xs px-3 py-1 rounded-full border flex items-center gap-1.5 transition-all btn-press ${
                             isAlreadyAdded
                               ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 opacity-60 cursor-default'
-                              : 'bg-[#0B0E14] border-slate-700 hover:border-emerald-500/60 text-slate-300 hover:text-white'
+                              : 'bg-[#080B11] border-slate-700/80 hover:border-emerald-500/60 text-slate-300 hover:text-white'
                           }`}
                         >
                           <span className="font-medium">{prod.name}</span>
@@ -882,14 +882,14 @@ export const CustomerPortal = () => {
                 {manualItems.map((item) => (
                   <div
                     key={item.id}
-                    className="flex justify-between items-center bg-[#0B0E14] px-3 py-2 rounded-xl border border-slate-800 text-xs"
+                    className="flex justify-between items-center bg-[#080B11] px-4 py-2.5 rounded-2xl border border-slate-800/80 text-xs"
                   >
                     <span className="font-medium text-slate-200">
                       • {item.name} <strong className="font-mono text-emerald-400">({item.qty})</strong>
                     </span>
                     <button
                       onClick={() => handleRemoveManualItem(item.id)}
-                      className="text-rose-400 hover:text-rose-300 font-bold p-1"
+                      className="text-rose-400 hover:text-rose-300 font-bold p-1 text-sm"
                     >
                       &times;
                     </button>
@@ -907,60 +907,60 @@ export const CustomerPortal = () => {
         </section>
 
         {/* STEP 4: CONTACT & SUBMIT ORDER */}
-        <section className="bg-[#131720] p-5 rounded-2xl border border-slate-800 space-y-4">
+        <section className="bg-[#0E131F]/90 backdrop-blur-xl p-6 rounded-3xl border border-slate-800/80 space-y-5 shadow-2xl">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center">
+            <span className="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-md shadow-emerald-500/20">
               4
             </span>
             <h3 className="font-extrabold text-sm sm:text-base text-white">Contact & Delivery Details</h3>
           </div>
 
-          <form onSubmit={handleSubmitOrder} className="space-y-3.5 text-xs">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <form onSubmit={handleSubmitOrder} className="space-y-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-slate-400 mb-1 font-semibold">Your Name *</label>
+                <label className="block text-slate-400 mb-1.5 font-semibold">Your Name *</label>
                 <input
                   type="text"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="e.g. Sunita Sharma"
                   required
-                  className="w-full px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                  className="w-full px-4 py-2.5 rounded-full bg-[#080B11] border border-slate-700/80 text-white text-xs focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1 font-semibold">Phone / WhatsApp Number *</label>
+                <label className="block text-slate-400 mb-1.5 font-semibold">Phone / WhatsApp Number *</label>
                 <input
                   type="tel"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="+91 98765 43210"
                   required
-                  className="w-full px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+                  className="w-full px-4 py-2.5 rounded-full bg-[#080B11] border border-slate-700/80 text-white font-mono text-xs focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                 />
               </div>
             </div>
 
             {fulfillmentMode === 'delivery' ? (
               <div>
-                <label className="block text-slate-400 mb-1 font-semibold">Complete Delivery Address *</label>
+                <label className="block text-slate-400 mb-1.5 font-semibold">Complete Delivery Address *</label>
                 <textarea
                   rows="2"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="House/Flat No, Gali No, Landmark, Sector..."
                   required
-                  className="w-full px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500 resize-none"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#080B11] border border-slate-700/80 text-white text-xs focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all resize-none"
                 />
               </div>
             ) : (
               <div>
-                <label className="block text-slate-400 mb-1 font-semibold">Pickup Time Slot</label>
+                <label className="block text-slate-400 mb-1.5 font-semibold">Pickup Time Slot</label>
                 <select
                   value={pickupSlot}
                   onChange={(e) => setPickupSlot(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                  className="w-full px-4 py-2.5 rounded-full bg-[#080B11] border border-slate-700/80 text-white text-xs focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                 >
                   <option value="Today Evening (6:00 PM - 8:00 PM)">Today Evening (6:00 PM - 8:00 PM)</option>
                   <option value="Today Late Evening (8:00 PM - 10:00 PM)">Today Late Evening (8:00 PM - 10:00 PM)</option>
@@ -972,7 +972,7 @@ export const CustomerPortal = () => {
             <button
               type="submit"
               disabled={!selectedStore}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/20 btn-press transition mt-3"
+              className="w-full py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/20 btn-press transition-all mt-4"
             >
               <span>{selectedStore ? `Send Grocery Order to ${selectedStore.name}` : 'No Store in 10 KM Range'}</span>
             </button>

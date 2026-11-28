@@ -201,16 +201,16 @@ export const SettingsView = () => {
   };
 
   return (
-    <div className="max-w-5xl space-y-5">
+    <div className="max-w-5xl space-y-6 animate-fadeIn">
       
       {/* Top Tab Switcher */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
+      <div className="bg-[#0E131F]/90 backdrop-blur-xl p-1.5 rounded-full border border-slate-800/80 inline-flex items-center gap-1.5 shadow-lg">
         <button
           onClick={() => setActiveTab('delivery')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          className={`px-4 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'delivery'
-              ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+              ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-md shadow-emerald-500/20'
+              : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
           }`}
         >
           <Bike className="w-4 h-4" />
@@ -219,25 +219,25 @@ export const SettingsView = () => {
 
         <button
           onClick={() => setActiveTab('staff')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          className={`px-4 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'staff'
-              ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+              ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-md shadow-emerald-500/20'
+              : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
           }`}
         >
           <Users className="w-4 h-4" />
-          <span>Staff & Cashier Management</span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700">
+          <span>Staff & Cashiers</span>
+          <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${activeTab === 'staff' ? 'bg-slate-950/30 text-slate-900 font-bold' : 'bg-slate-900 border border-slate-700 text-slate-400'}`}>
             {staffMembers.length}
           </span>
         </button>
 
         <button
           onClick={() => setActiveTab('appearance')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          className={`px-4 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'appearance'
-              ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+              ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-md shadow-emerald-500/20'
+              : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
           }`}
         >
           <Palette className="w-4 h-4" />
@@ -249,31 +249,37 @@ export const SettingsView = () => {
       {/* TAB 1: STORE DELIVERY & OPERATIONS */}
       {/* ============================================================== */}
       {activeTab === 'delivery' && (
-        <div className="bg-[#131722] p-5 rounded-2xl border border-slate-800 space-y-5">
+        <div className="bg-[#0E131F]/90 backdrop-blur-xl p-6 rounded-3xl border border-slate-800/80 shadow-2xl space-y-6">
           <div>
-            <h3 className="font-extrabold text-base text-white">Store Delivery Operations Policy</h3>
+            <h3 className="font-extrabold text-lg text-white flex items-center gap-2">
+              Store Delivery Operations Policy
+              <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                Live Configuration
+              </span>
+            </h3>
             <p className="text-xs text-slate-400 mt-1">
               Configure whether this store provides Home Delivery service or restricts customer orders to In-Store Counter Pickup only.
             </p>
           </div>
 
           {/* Master Delivery Availability Switch Card */}
-          <div className="p-4 rounded-xl bg-[#0B0E14] border border-slate-800 flex items-center justify-between gap-4">
+          <div className="p-5 rounded-2xl bg-[#080B11]/70 border border-slate-800/80 flex items-center justify-between gap-4 shadow-inner">
             <div>
-              <div className="font-bold text-sm text-white flex items-center gap-2">
+              <div className="font-bold text-sm text-white flex items-center gap-2.5">
                 <Bike className="w-4 h-4 text-emerald-400" />
                 <span>Provide Home Delivery Service</span>
                 <span
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+                  className={`text-[10px] font-mono font-bold tracking-wider px-2.5 py-0.5 rounded-full border inline-flex items-center gap-1.5 ${
                     isDeliveryActive
-                      ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
-                      : 'bg-amber-500/20 text-amber-400 border-amber-500/30'
+                      ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                      : 'bg-amber-500/15 text-amber-400 border-amber-500/30'
                   }`}
                 >
+                  <span className={`w-1.5 h-1.5 rounded-full ${isDeliveryActive ? 'bg-emerald-400' : 'bg-amber-400'}`} />
                   {isDeliveryActive ? 'ACTIVE' : 'PAUSED'}
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
                 When switched OFF, GharSe customer ordering app immediately disables Home Delivery and automatically directs customers to Counter Pickup for this store.
               </p>
             </div>
@@ -293,7 +299,7 @@ export const SettingsView = () => {
           </div>
 
           {/* Detailed Form */}
-          <form onSubmit={handleSaveDelivery} className="space-y-4 pt-2 text-xs">
+          <form onSubmit={handleSaveDelivery} className="space-y-5 pt-1 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block font-semibold text-slate-300 mb-1.5">
@@ -304,7 +310,7 @@ export const SettingsView = () => {
                   name="minOrderValue"
                   value={formData.minOrderValue}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-emerald-500"
+                  className="w-full px-4 py-2.5 rounded-full bg-[#080B11] border border-slate-700/80 text-white font-mono text-xs focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                 />
               </div>
 
@@ -317,7 +323,7 @@ export const SettingsView = () => {
                   name="deliveryFee"
                   value={formData.deliveryFee}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-emerald-500"
+                  className="w-full px-4 py-2.5 rounded-full bg-[#080B11] border border-slate-700/80 text-white font-mono text-xs focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                 />
               </div>
 
@@ -331,7 +337,7 @@ export const SettingsView = () => {
                   name="maxRadiusKm"
                   value={formData.maxRadiusKm}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-emerald-500"
+                  className="w-full px-4 py-2.5 rounded-full bg-[#080B11] border border-slate-700/80 text-white font-mono text-xs focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                 />
               </div>
 
@@ -344,20 +350,20 @@ export const SettingsView = () => {
                   name="avgSlaMins"
                   value={formData.avgSlaMins}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-emerald-500"
+                  className="w-full px-4 py-2.5 rounded-full bg-[#080B11] border border-slate-700/80 text-white font-mono text-xs focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                 />
               </div>
             </div>
 
             {/* Store Physical Location & GPS Settings */}
-            <div className="p-4 rounded-xl bg-[#0B0E14] border border-slate-800 space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="p-5 rounded-2xl bg-[#080B11]/70 border border-slate-800/80 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="font-bold text-sm text-white flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-emerald-400" />
                     <span>Store Location & 10 KM Kirana Discovery</span>
                   </div>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-1">
                     Save your grocery store's GPS coordinates so customers within 10 km can discover your shop and send orders.
                   </p>
                 </div>
@@ -366,14 +372,14 @@ export const SettingsView = () => {
                   type="button"
                   onClick={handleDetectLocation}
                   disabled={isDetectingGps}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5 transition self-start sm:self-auto btn-press"
+                  className="px-4 py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-2 transition-all self-start sm:self-auto btn-press"
                 >
                   <Navigation className={`w-3.5 h-3.5 ${isDetectingGps ? 'animate-spin' : ''}`} />
                   <span>{isDetectingGps ? 'Detecting GPS...' : '📍 Auto-Detect Store GPS'}</span>
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
                 <div className="sm:col-span-1">
                   <label className="block font-semibold text-slate-300 mb-1">Store Address / Area</label>
                   <input
@@ -382,7 +388,7 @@ export const SettingsView = () => {
                     value={formData.address}
                     onChange={handleChange}
                     placeholder="Plot 42, Sector 12 Main Market"
-                    className="w-full px-3 py-2 rounded-xl bg-[#131722] border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                    className="w-full px-4 py-2 rounded-full bg-[#131722] border border-slate-700/80 text-white text-xs focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -394,7 +400,7 @@ export const SettingsView = () => {
                     name="latitude"
                     value={formData.latitude}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 rounded-xl bg-[#131722] border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+                    className="w-full px-4 py-2 rounded-full bg-[#131722] border border-slate-700/80 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -406,7 +412,7 @@ export const SettingsView = () => {
                     name="longitude"
                     value={formData.longitude}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 rounded-xl bg-[#131722] border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+                    className="w-full px-4 py-2 rounded-full bg-[#131722] border border-slate-700/80 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -427,7 +433,7 @@ export const SettingsView = () => {
                       }));
                       showToast(`Selected location: ${preset.label}`, 'info');
                     }}
-                    className="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono transition text-[10px]"
+                    className="px-3 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-mono transition-all text-[10px] border border-slate-700/60"
                   >
                     {preset.label}
                   </button>
@@ -443,7 +449,7 @@ export const SettingsView = () => {
                   name="storeName"
                   value={formData.storeName}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                  className="w-full px-4 py-2 rounded-full bg-[#080B11] border border-slate-700/80 text-white text-xs focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -454,7 +460,7 @@ export const SettingsView = () => {
                   name="gstin"
                   value={formData.gstin}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 rounded-xl bg-[#0B0E14] border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+                  className="w-full px-4 py-2 rounded-full bg-[#080B11] border border-slate-700/80 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
                 />
               </div>
             </div>
@@ -462,7 +468,7 @@ export const SettingsView = () => {
             <div className="pt-3 border-t border-slate-800 flex items-center justify-end">
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 btn-press flex items-center gap-1.5"
+                className="px-6 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition-all btn-press flex items-center gap-2"
               >
                 <Check className="w-4 h-4" />
                 <span>Save & Sync Store Policy</span>
@@ -476,15 +482,15 @@ export const SettingsView = () => {
       {/* TAB 2: STAFF & CASHIERS MANAGEMENT (MANAGER RESPONSIBILITY) */}
       {/* ============================================================== */}
       {activeTab === 'staff' && (
-        <div className="space-y-4">
+        <div className="space-y-5">
           
           {/* Header Card */}
-          <div className="bg-[#131722] p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-[#0E131F]/90 backdrop-blur-xl p-6 rounded-3xl border border-slate-800/80 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-extrabold text-base text-white">Store Cashiers & Terminal Staff</h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                  Manager Responsibility
+              <div className="flex items-center gap-2.5">
+                <h3 className="font-extrabold text-lg text-white">Store Cashiers & Terminal Staff</h3>
+                <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  Manager Security
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-1 max-w-xl">
@@ -494,51 +500,52 @@ export const SettingsView = () => {
 
             <button
               onClick={() => setIsAddCashierOpen(true)}
-              className="px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition btn-press flex items-center gap-2 self-start sm:self-auto"
+              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition-all btn-press flex items-center gap-2 self-start sm:self-auto shrink-0"
             >
               <UserPlus className="w-4 h-4" />
-              <span>Add New Cashier</span>
+              <span>+ Add New Cashier</span>
             </button>
           </div>
 
           {/* Cashiers List Table */}
-          <div className="bg-[#131722] rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
-            <div className="p-4 border-b border-slate-800 bg-[#0F1420] flex items-center justify-between">
+          <div className="bg-[#0E131F]/90 backdrop-blur-xl rounded-3xl border border-slate-800/80 overflow-hidden shadow-2xl">
+            <div className="p-4 sm:p-5 border-b border-slate-800/80 bg-[#080B11]/70 flex items-center justify-between">
               <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
                 Active Staff Directory ({staffMembers.length} Cashiers)
               </span>
               <span className="text-[11px] text-slate-400">
-                Staff can log in on the Business Terminal using their username & password
+                Staff can log in on the Business Terminal using their credentials
               </span>
             </div>
 
-            <div className="divide-y divide-slate-800/80">
+            <div className="divide-y divide-slate-800/50">
               {staffMembers.map((staff) => (
                 <div
                   key={staff.id}
-                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-900/30 transition"
+                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-white/[0.03] transition-colors"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-bold flex items-center justify-center text-sm">
+                    <div className="w-10 h-10 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-bold flex items-center justify-center text-sm shadow-inner">
                       <UserCheck className="w-5 h-5 text-cyan-400" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h4 className="font-extrabold text-sm text-white">{staff.name}</h4>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                        <h4 className="font-bold text-sm text-white">{staff.name}</h4>
+                        <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
                           {staff.role}
                         </span>
                         <span
-                          className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
+                          className={`text-[10px] font-mono font-bold tracking-wider px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${
                             staff.active
                               ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                              : 'bg-slate-800 text-slate-400'
+                              : 'bg-slate-800 text-slate-400 border border-slate-700'
                           }`}
                         >
+                          <span className={`w-1.5 h-1.5 rounded-full ${staff.active ? 'bg-emerald-400' : 'bg-slate-500'}`} />
                           {staff.active ? 'ACTIVE' : 'SUSPENDED'}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-400 font-mono mt-0.5">
+                      <p className="text-xs text-slate-400 font-mono mt-1">
                         Username: <span className="text-slate-200 font-semibold">{staff.username}</span> • {staff.email} • Assigned to: <strong className="text-amber-300">{staff.counter || 'Counter 1'}</strong>
                       </p>
                     </div>
@@ -552,7 +559,7 @@ export const SettingsView = () => {
                         setNewPasswordInput('');
                         setResetError('');
                       }}
-                      className="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-700/80 bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700 transition-all flex items-center gap-1.5 btn-press"
                       title="Reset employee login password"
                     >
                       <KeyRound className="w-3.5 h-3.5 text-amber-400" />
@@ -561,7 +568,7 @@ export const SettingsView = () => {
 
                     <button
                       onClick={() => toggleStaffStatus(staff.id)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 btn-press ${
                         staff.active
                           ? 'border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
                           : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
@@ -574,17 +581,17 @@ export const SettingsView = () => {
 
                     <button
                       onClick={() => removeStaff(staff.id)}
-                      className="p-1.5 rounded-lg border border-slate-800 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                      className="w-8 h-8 rounded-full flex items-center justify-center border border-slate-800 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-all"
                       title="Delete Cashier Account"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
               ))}
 
               {staffMembers.length === 0 && (
-                <div className="p-8 text-center text-slate-500 text-xs">
+                <div className="p-10 text-center text-slate-500 text-xs">
                   No cashiers onboarded yet. Click "Add New Cashier" above to create one.
                 </div>
               )}
@@ -601,10 +608,10 @@ export const SettingsView = () => {
         <div className="space-y-6">
           
           {/* Display Mode (Dark vs Light) */}
-          <div className="bg-[#131722] p-5 rounded-2xl border border-slate-800 space-y-4">
+          <div className="bg-[#0E131F]/90 backdrop-blur-xl p-6 rounded-3xl border border-slate-800/80 shadow-2xl space-y-5">
             <div>
-              <h3 className="font-extrabold text-base text-white flex items-center gap-2">
-                <Sun className="w-4 h-4 text-amber-400" />
+              <h3 className="font-extrabold text-lg text-white flex items-center gap-2">
+                <Sun className="w-5 h-5 text-amber-400" />
                 <span>Display Color Mode</span>
               </h3>
               <p className="text-xs text-slate-400 mt-1">
@@ -612,31 +619,31 @@ export const SettingsView = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               {/* Dark Mode Card */}
               <button
                 type="button"
                 onClick={() => setTheme('dark')}
-                className={`p-4 rounded-2xl border text-left transition flex items-start gap-3.5 ${
+                className={`p-5 rounded-3xl border text-left transition-all flex items-start gap-4 ${
                   theme === 'dark'
-                    ? 'border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/30'
-                    : 'border-slate-800 bg-[#0B0E14] hover:border-slate-700'
+                    ? 'border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/30 shadow-lg'
+                    : 'border-slate-800/80 bg-[#080B11]/70 hover:border-slate-700'
                 }`}
               >
-                <div className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-amber-400">
+                <div className="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-amber-400 shadow-md">
                   <Moon className="w-5 h-5" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-sm text-white">Dark Mode (Default)</span>
                     {theme === 'dark' && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
+                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/40">
                         ACTIVE
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Sleek dark slate palette, saves cashier eye strain during long billing shifts.
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                    Sleek dark obsidian palette, saves cashier eye strain during long billing shifts.
                   </p>
                 </div>
               </button>
@@ -645,25 +652,25 @@ export const SettingsView = () => {
               <button
                 type="button"
                 onClick={() => setTheme('light')}
-                className={`p-4 rounded-2xl border text-left transition flex items-start gap-3.5 ${
+                className={`p-5 rounded-3xl border text-left transition-all flex items-start gap-4 ${
                   theme === 'light'
-                    ? 'border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/30'
-                    : 'border-slate-800 bg-[#0B0E14] hover:border-slate-700'
+                    ? 'border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/30 shadow-lg'
+                    : 'border-slate-800/80 bg-[#080B11]/70 hover:border-slate-700'
                 }`}
               >
-                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-amber-500 shadow-sm">
+                <div className="w-11 h-11 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-amber-500 shadow-md">
                   <Sun className="w-5 h-5" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-sm text-white">Light Mode</span>
                     {theme === 'light' && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
+                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/40">
                         ACTIVE
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
                     Crisp white & slate retail terminal view with high contrast and maximum daylight readability.
                   </p>
                 </div>
@@ -672,10 +679,10 @@ export const SettingsView = () => {
           </div>
 
           {/* Accent Color Palettes */}
-          <div className="bg-[#131722] p-5 rounded-2xl border border-slate-800 space-y-4">
+          <div className="bg-[#0E131F]/90 backdrop-blur-xl p-6 rounded-3xl border border-slate-800/80 shadow-2xl space-y-5">
             <div>
-              <h3 className="font-extrabold text-base text-white flex items-center gap-2">
-                <Palette className="w-4 h-4 text-emerald-400" />
+              <h3 className="font-extrabold text-lg text-white flex items-center gap-2">
+                <Palette className="w-5 h-5 text-emerald-400" />
                 <span>Store Theme Accent Color</span>
               </h3>
               <p className="text-xs text-slate-400 mt-1">
@@ -683,7 +690,7 @@ export const SettingsView = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
               {ACCENT_OPTIONS.map((c) => {
                 const isCurrent = accentColor === c.id;
                 return (
@@ -691,10 +698,10 @@ export const SettingsView = () => {
                     key={c.id}
                     type="button"
                     onClick={() => changeAccentColor(c.id)}
-                    className={`p-4 rounded-2xl border text-left transition flex flex-col justify-between gap-3 ${
+                    className={`p-5 rounded-3xl border text-left transition-all flex flex-col justify-between gap-3.5 ${
                       isCurrent
-                        ? 'border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/30'
-                        : 'border-slate-800 bg-[#0B0E14] hover:border-slate-700'
+                        ? 'border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/30 shadow-lg'
+                        : 'border-slate-800/80 bg-[#080B11]/70 hover:border-slate-700'
                     }`}
                   >
                     <div className="flex items-center justify-between w-full">
@@ -703,10 +710,10 @@ export const SettingsView = () => {
                           className="w-5 h-5 rounded-full inline-block shadow-md ring-2 ring-white/20"
                           style={{ backgroundColor: c.hex }}
                         />
-                        <span className="font-bold text-xs text-white">{c.name}</span>
+                        <span className="font-bold text-sm text-white">{c.name}</span>
                       </div>
                       {isCurrent ? (
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-black">
+                        <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black">
                           SELECTED
                         </span>
                       ) : (
@@ -714,19 +721,19 @@ export const SettingsView = () => {
                       )}
                     </div>
 
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-xs text-slate-400 leading-relaxed">
                       {c.desc}
                     </p>
 
-                    <div className="pt-1 flex items-center gap-1.5">
+                    <div className="pt-1 flex items-center gap-2">
                       <span
-                        className="px-2.5 py-1 rounded-lg text-[10px] font-bold text-white shadow-sm"
+                        className="px-3 py-1 rounded-full text-xs font-bold text-white shadow-sm"
                         style={{ backgroundColor: c.hex }}
                       >
-                        Sample Button
+                        Sample
                       </span>
                       <span
-                        className="px-2 py-0.5 rounded text-[10px] font-mono font-bold"
+                        className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold"
                         style={{ color: c.hex, backgroundColor: `${c.hex}22` }}
                       >
                         #Badge

@@ -100,17 +100,17 @@ export const OrderCard = ({ order, onInspect }) => {
   };
 
   return (
-    <div className="bg-[#131722] p-5 rounded-2xl border border-slate-800 space-y-4 shadow-sm hover:border-slate-700/80 transition">
+    <div className="bg-[#0E131F]/90 backdrop-blur-xl p-5 sm:p-6 rounded-3xl border border-slate-800/80 space-y-4 shadow-xl hover:border-slate-700/80 hover:shadow-glow-sm hover:-translate-y-0.5 transition-all duration-200">
       
       {/* Card Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-800">
-        <div className="flex items-center gap-2.5">
-          <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-[#0B0E14] text-white border border-slate-700">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-800/80">
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#080B11] text-emerald-400 border border-slate-800">
             #{order.orderId}
           </span>
           <div>
-            <h4 className="font-extrabold text-sm text-white">{order.customerName}</h4>
-            <p className="text-xs text-slate-400 font-mono">
+            <h4 className="font-extrabold text-sm sm:text-base text-white tracking-tight">{order.customerName}</h4>
+            <p className="text-xs text-slate-400 font-mono mt-0.5">
               {order.customerPhone} • Placed at {order.placedAt}
             </p>
           </div>
@@ -119,7 +119,7 @@ export const OrderCard = ({ order, onInspect }) => {
         {/* Fulfillment Mode Badge */}
         <div className="flex items-center gap-2">
           <span
-            className={`px-2.5 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1.5 ${
+            className={`px-3 py-1 rounded-full text-xs font-black flex items-center gap-1.5 ${
               isDelivery
                 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
                 : 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
@@ -132,7 +132,7 @@ export const OrderCard = ({ order, onInspect }) => {
       </div>
 
       {/* Grocery Items Summary Box: Tailored for Cashier vs Manager */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-[#0B0E14] p-3.5 rounded-xl border border-slate-800/80">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-[#080B11]/80 p-4 rounded-2xl border border-slate-800/80">
         <div className="md:col-span-8 space-y-1.5">
           <div className="text-xs font-bold text-slate-300 flex items-center gap-2">
             {isCashier ? (
@@ -153,7 +153,7 @@ export const OrderCard = ({ order, onInspect }) => {
               </>
             )}
             <span className="text-[10px] font-mono text-slate-500">
-              [Target: {order.storeName || 'Apna Bazar'}]
+              [{order.storeName || 'Apna Bazar'}]
             </span>
           </div>
 
@@ -170,7 +170,7 @@ export const OrderCard = ({ order, onInspect }) => {
         <div className="md:col-span-4 flex flex-col sm:flex-row md:flex-col items-start md:items-end justify-center gap-2">
           <button
             onClick={() => onInspect(order)}
-            className={`w-full md:w-auto px-4 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition btn-press shadow-sm ${
+            className={`w-full md:w-auto px-4 py-2 rounded-full text-xs font-black flex items-center justify-center gap-2 transition-all btn-press shadow-sm ${
               isCashier
                 ? 'bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300'
                 : 'bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300'
@@ -181,8 +181,8 @@ export const OrderCard = ({ order, onInspect }) => {
           </button>
 
           <div className="text-right">
-            <span className="text-[10px] font-mono text-slate-400 block">ESTIMATED BILL</span>
-            <span className="text-base font-black font-mono text-emerald-400">
+            <span className="text-[10px] font-mono text-slate-400 block uppercase">ESTIMATED BILL</span>
+            <span className="text-lg font-black font-mono text-emerald-400">
               ₹{order.estimatedTotal || 640}
             </span>
           </div>
@@ -191,7 +191,7 @@ export const OrderCard = ({ order, onInspect }) => {
 
       {/* Assigned Rider Info Banner (GAP-11) */}
       {order.riderName && (
-        <div className="text-xs font-mono px-3.5 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 flex items-center justify-between">
+        <div className="text-xs font-mono px-4 py-2.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Bike className="w-4 h-4 text-cyan-400" />
             <span>Assigned Rider: <strong className="text-white">{order.riderName}</strong> ({order.riderPhone})</span>
@@ -202,47 +202,47 @@ export const OrderCard = ({ order, onInspect }) => {
 
       {/* 4-Step Live Pipeline Status Indicators OR Cancelled Banner (GAP-08) */}
       {order.status === 'CANCELLED' ? (
-        <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
             <span>
               <strong>Order Rejected / Cancelled:</strong> {order.cancelReason || 'Customer requested or items out of stock'}
             </span>
           </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold">
             CANCELLED
           </span>
         </div>
       ) : (
-        <div className="grid grid-cols-4 gap-2 pt-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
           <div
-            className={`text-center p-2 rounded-lg ${
+            className={`text-center p-3 rounded-2xl transition-all ${
               step1
                 ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400'
-                : 'bg-slate-800 text-slate-500'
+                : 'bg-slate-900 border border-slate-800 text-slate-500'
             }`}
           >
-            <span className="text-xs font-bold block">1. Received</span>
+            <span className="text-xs font-extrabold block">1. Received</span>
             <span className="text-[10px] font-mono">Reviewing</span>
           </div>
           <div
-            className={`text-center p-2 rounded-lg ${
+            className={`text-center p-3 rounded-2xl transition-all ${
               step2
                 ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400'
-                : 'bg-slate-800 text-slate-500'
+                : 'bg-slate-900 border border-slate-800 text-slate-500'
             }`}
           >
-            <span className="text-xs font-bold block">2. Packing</span>
+            <span className="text-xs font-extrabold block">2. Packing</span>
             <span className="text-[10px] font-mono">Items Bagged</span>
           </div>
           <div
-            className={`text-center p-2 rounded-lg ${
+            className={`text-center p-3 rounded-2xl transition-all ${
               step3
                 ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400'
-                : 'bg-slate-800 text-slate-500'
+                : 'bg-slate-900 border border-slate-800 text-slate-500'
             }`}
           >
-            <span className="text-xs font-bold block">
+            <span className="text-xs font-extrabold block">
               3. {isDelivery ? 'Dispatched' : 'Ready'}
             </span>
             <span className="text-[10px] font-mono">
@@ -250,13 +250,13 @@ export const OrderCard = ({ order, onInspect }) => {
             </span>
           </div>
           <div
-            className={`text-center p-2 rounded-lg ${
+            className={`text-center p-3 rounded-2xl transition-all ${
               step4
                 ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400'
-                : 'bg-slate-800 text-slate-500'
+                : 'bg-slate-900 border border-slate-800 text-slate-500'
             }`}
           >
-            <span className="text-xs font-bold block">4. Completed</span>
+            <span className="text-xs font-extrabold block">4. Completed</span>
             <span className="text-[10px] font-mono">Paid & Closed</span>
           </div>
         </div>
@@ -268,7 +268,7 @@ export const OrderCard = ({ order, onInspect }) => {
           {order.status !== 'COMPLETED' && order.status !== 'CANCELLED' && (
             <button
               onClick={() => setShowCancelModal(true)}
-              className="px-3 py-1.5 rounded-xl border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 text-xs font-bold transition flex items-center gap-1.5 btn-press"
+              className="px-4 py-2 rounded-full border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 text-xs font-bold transition-all flex items-center gap-1.5 btn-press"
               title="Reject or cancel this inward order"
             >
               <XCircle className="w-3.5 h-3.5 text-rose-400" />
@@ -283,7 +283,7 @@ export const OrderCard = ({ order, onInspect }) => {
             <button
               type="button"
               onClick={() => WhatsAppService.sendWhatsAppNotification(order, order.status === 'PENDING_REVIEW' ? 'RECEIVED' : order.status)}
-              className="px-3 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center gap-1.5 transition btn-press"
+              className="px-4 py-2 rounded-full bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center gap-1.5 transition-all btn-press shadow-sm"
               title="Send WhatsApp update to customer"
             >
               <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
@@ -294,7 +294,7 @@ export const OrderCard = ({ order, onInspect }) => {
           {order.status === 'PENDING_REVIEW' && (
             <button
               onClick={handleAcceptAndPack}
-              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 btn-press shadow-md shadow-amber-500/20"
+              className="px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 btn-press shadow-lg shadow-amber-500/25 transition-all"
             >
               <Package className="w-3.5 h-3.5" />
               <span>Accept & Start Packing</span>
@@ -305,15 +305,15 @@ export const OrderCard = ({ order, onInspect }) => {
             (isDelivery ? (
               <button
                 onClick={() => setShowRiderModal(true)}
-                className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 btn-press shadow-md shadow-cyan-500/20"
+                className="px-5 py-2.5 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs flex items-center gap-1.5 btn-press shadow-lg shadow-cyan-500/25 transition-all"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>Assign Delivery Rider & Dispatch</span>
+                <span>Assign Rider & Dispatch</span>
               </button>
             ) : (
               <button
                 onClick={handleMarkReadyForPickup}
-                className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 btn-press shadow-md shadow-cyan-500/20"
+                className="px-5 py-2.5 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs flex items-center gap-1.5 btn-press shadow-lg shadow-cyan-500/25 transition-all"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Mark Bag Ready at Counter #1</span>
@@ -323,7 +323,7 @@ export const OrderCard = ({ order, onInspect }) => {
           {(order.status === 'OUT_FOR_DELIVERY' || order.status === 'READY_FOR_PICKUP') && (
             <button
               onClick={handleCompleteOrder}
-              className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 btn-press shadow-md shadow-emerald-500/20"
+              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs flex items-center gap-1.5 btn-press shadow-lg shadow-emerald-500/25 transition-all"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Collect Payment & Settle Invoice (₹{order.estimatedTotal || 640})</span>
@@ -331,7 +331,7 @@ export const OrderCard = ({ order, onInspect }) => {
           )}
 
           {order.status === 'COMPLETED' && (
-            <span className="text-xs font-mono text-emerald-400 font-bold flex items-center gap-1.5">
+            <span className="text-xs font-mono text-emerald-400 font-black flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>Order Fulfilled & Revenue Settled</span>
             </span>
@@ -341,8 +341,8 @@ export const OrderCard = ({ order, onInspect }) => {
 
       {/* MODAL: ASSIGN DELIVERY RIDER (GAP-11) */}
       {showRiderModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#131722] border border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-[#0E131F] border border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
             <button
               onClick={() => setShowRiderModal(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg"

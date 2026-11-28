@@ -214,18 +214,18 @@ export const AuthPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#07090E] text-slate-100 flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden antialiased selection:bg-emerald-500 selection:text-black">
+    <div className="min-h-screen bg-[#080B11] text-slate-100 flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden antialiased selection:bg-emerald-500 selection:text-black">
       
       {/* Background Neon Gradients */}
       <div className="absolute top-[-10%] left-[-10%] w-[550px] h-[550px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[550px] h-[550px] bg-teal-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Primary Audience Portal Toggle (Customer vs Business Terminal) */}
-      <div className="mb-6 flex items-center bg-[#0F1422] p-1.5 rounded-2xl border border-slate-800 shadow-xl z-20">
+      <div className="mb-8 flex items-center bg-[#0E131F]/90 backdrop-blur-xl p-1.5 rounded-full border border-slate-800/80 shadow-2xl z-20">
         <button
           type="button"
           onClick={() => handleSwitchPortal('business')}
-          className={`px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          className={`px-6 py-2.5 rounded-full text-xs font-bold transition-all flex items-center gap-2 ${
             portalMode === 'business'
               ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-md shadow-emerald-500/20 font-black'
               : 'text-slate-400 hover:text-white'
@@ -238,7 +238,7 @@ export const AuthPage = () => {
         <button
           type="button"
           onClick={() => handleSwitchPortal('customer')}
-          className={`px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          className={`px-6 py-2.5 rounded-full text-xs font-bold transition-all flex items-center gap-2 ${
             portalMode === 'customer'
               ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-md shadow-amber-500/20 font-black'
               : 'text-slate-400 hover:text-white'
@@ -250,13 +250,13 @@ export const AuthPage = () => {
       </div>
 
       {/* Main Container */}
-      <div className="w-full max-w-5xl bg-[#0F1420]/95 backdrop-blur-xl border border-slate-800/80 rounded-3xl shadow-2xl grid grid-cols-1 lg:grid-cols-12 overflow-hidden z-10">
+      <div className="w-full max-w-5xl bg-[#0E131F]/95 backdrop-blur-2xl border border-slate-800/80 rounded-3xl shadow-2xl grid grid-cols-1 lg:grid-cols-12 overflow-hidden z-10">
         
         {/* Left Side: Brand & Feature Showcase */}
         <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-[#121927] to-[#0D121B] p-8 flex-col justify-between border-r border-slate-800/80 relative">
           <div>
             {/* Store Brand Header */}
-            <div className="flex items-center gap-3 mb-6">
+            <div className="flex items-center gap-3.5 mb-8">
               <div
                 className={`w-12 h-12 rounded-2xl font-black text-xl flex items-center justify-center shadow-lg ${
                   portalMode === 'customer'
@@ -270,7 +270,7 @@ export const AuthPage = () => {
                 <h1 className="font-extrabold text-lg text-white tracking-tight flex items-center gap-2">
                   {portalMode === 'customer' ? 'GharSe Grocery' : 'Apna Bazar Terminal'}
                   <span
-                    className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                    className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full border ${
                       portalMode === 'customer'
                         ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
                         : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
@@ -290,53 +290,53 @@ export const AuthPage = () => {
             {/* Portal-specific feature bullets */}
             {portalMode === 'customer' ? (
               <div className="space-y-4">
-                <p className="text-sm text-slate-300 leading-relaxed mb-6">
+                <p className="text-xs text-slate-300 leading-relaxed mb-6 font-medium">
                   Order fresh groceries directly from your neighborhood supermarket with zero tech hassle.
                 </p>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-900/40 border border-slate-800/50">
-                  <div className="p-2 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#080B11]/70 border border-slate-800/60 shadow-sm">
+                  <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
                     <ShoppingBag className="w-4 h-4" />
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-white">Handwritten Parchi Upload</h4>
-                    <p className="text-[11px] text-slate-400">Snap a quick photo of your handwritten grocery note; our store team digitizes and packs it.</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Snap a quick photo of your handwritten grocery note; our store team digitizes and packs it.</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-900/40 border border-slate-800/50">
-                  <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#080B11]/70 border border-slate-800/60 shadow-sm">
+                  <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
                     <Truck className="w-4 h-4" />
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-white">Live 4-Step Order Tracker</h4>
-                    <p className="text-[11px] text-slate-400">Review &rarr; Packing &rarr; Out for Delivery &rarr; Delivered. Stay updated in real time.</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Review &rarr; Packing &rarr; Out for Delivery &rarr; Delivered. Stay updated in real time.</p>
                   </div>
                 </div>
               </div>
             ) : (
               <div className="space-y-4">
-                <p className="text-sm text-slate-300 leading-relaxed mb-6">
+                <p className="text-xs text-slate-300 leading-relaxed mb-6 font-medium">
                   Enterprise retail billing terminal and management suite for cashiers, inventory managers, and store owners.
                 </p>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-900/40 border border-slate-800/50">
-                  <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#080B11]/70 border border-slate-800/60 shadow-sm">
+                  <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shrink-0">
                     <Receipt className="w-4 h-4" />
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-white">Cashier High-Speed POS Billing</h4>
-                    <p className="text-[11px] text-slate-400">Barcode scanner, keyboard hotkeys (F2-F10), thermal receipt printer, and Khata credit ledger.</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Barcode scanner, keyboard hotkeys (F2-F10), thermal receipt printer, and Khata credit ledger.</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-900/40 border border-slate-800/50">
-                  <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#080B11]/70 border border-slate-800/60 shadow-sm">
+                  <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-white">Store Manager Administration</h4>
-                    <p className="text-[11px] text-slate-400">Onboard cashiers, manage stock, issue purchase orders, and toggle store home delivery policy.</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Onboard cashiers, manage stock, issue purchase orders, and toggle store home delivery policy.</p>
                   </div>
                 </div>
               </div>
@@ -357,7 +357,7 @@ export const AuthPage = () => {
         <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
           
           {/* Sub-tab Switcher (Sign In vs Sign Up) */}
-          <div className="flex items-center bg-[#090C14] p-1 rounded-2xl border border-slate-800 mb-6">
+          <div className="flex items-center bg-[#080B11]/80 p-1.5 rounded-full border border-slate-800/80 mb-6">
             <button
               type="button"
               onClick={() => {
@@ -365,7 +365,7 @@ export const AuthPage = () => {
                 setErrorMsg('');
                 setSuccessMsg('');
               }}
-              className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
+              className={`flex-1 py-2.5 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                 activeTab === 'login'
                   ? portalMode === 'customer'
                     ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20 font-black'
@@ -386,7 +386,7 @@ export const AuthPage = () => {
                 setErrorMsg('');
                 setSuccessMsg('');
               }}
-              className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
+              className={`flex-1 py-2.5 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                 activeTab === 'signup'
                   ? portalMode === 'customer'
                     ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20 font-black'
@@ -403,14 +403,14 @@ export const AuthPage = () => {
 
           {/* Alerts */}
           {errorMsg && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+            <div className="mb-4 p-3 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {successMsg && (
-            <div className="mb-4 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
+            <div className="mb-4 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
               <span>{successMsg}</span>
             </div>
@@ -425,7 +425,7 @@ export const AuthPage = () => {
                 <h3 className="text-xl font-black text-white tracking-tight">
                   {portalMode === 'customer' ? 'Welcome to GharSe Grocery' : 'Business Terminal Sign In'}
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-400 mt-1">
                   {portalMode === 'customer'
                     ? 'Sign in to order groceries, upload handwritten Parchi, and track your orders.'
                     : 'Cashiers and Store Managers: enter your credentials to open your terminal.'}
@@ -434,7 +434,7 @@ export const AuthPage = () => {
 
               {/* Business Note */}
               {portalMode === 'business' && (
-                <div className="mb-5 p-3 rounded-2xl bg-[#090C14] border border-slate-800 text-slate-400 text-xs flex items-center gap-2.5">
+                <div className="mb-5 p-3 rounded-2xl bg-[#080B11]/70 border border-slate-800/80 text-slate-400 text-xs flex items-center gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>Authorized store staff terminal. Enter your store credentials to continue.</span>
                 </div>
@@ -447,13 +447,13 @@ export const AuthPage = () => {
                     {portalMode === 'customer' ? 'Mobile Number or Email' : 'Work Email or Terminal Username'}
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <User className="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       value={loginIdentifier}
                       onChange={(e) => setLoginIdentifier(e.target.value)}
                       placeholder={portalMode === 'customer' ? 'e.g. customer or phone' : 'e.g. manager, cashier, or work email'}
-                      className="w-full bg-[#090C14] border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition"
+                      className="w-full bg-[#080B11] border border-slate-700/80 rounded-full pl-11 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                       required
                     />
                   </div>
@@ -467,19 +467,19 @@ export const AuthPage = () => {
                     </span>
                   </div>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Lock className="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type={showLoginPassword ? 'text' : 'password'}
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-[#090C14] border border-slate-800 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition"
+                      className="w-full bg-[#080B11] border border-slate-700/80 rounded-full pl-11 pr-11 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowLoginPassword(!showLoginPassword)}
-                      className="text-slate-500 hover:text-slate-300 absolute right-3.5 top-1/2 -translate-y-1/2 p-1"
+                      className="text-slate-500 hover:text-slate-300 absolute right-4 top-1/2 -translate-y-1/2 p-1"
                     >
                       {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -489,14 +489,14 @@ export const AuthPage = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className={`w-full py-3 rounded-xl font-black text-sm tracking-wide shadow-lg transition btn-press flex items-center justify-center gap-2 mt-2 disabled:opacity-50 ${
+                  className={`w-full py-3 rounded-full font-black text-xs tracking-wide shadow-lg transition-all btn-press flex items-center justify-center gap-2 mt-2 disabled:opacity-50 ${
                     portalMode === 'customer'
                       ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-amber-500/25 hover:from-amber-400 hover:to-orange-400'
                       : 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-emerald-500/25 hover:from-emerald-400 hover:to-teal-400'
                   }`}
                 >
                   {loading ? (
-                    <div className="w-5 h-5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <>
                       <span>{portalMode === 'customer' ? 'Sign In & Start Shopping' : 'Sign In & Open Terminal'}</span>
